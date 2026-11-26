@@ -22,6 +22,7 @@ body:
         - code-simplification
         - constraint-driven-development
         - context-engineering
+        - data-storage-sharding-and-nosql
         - database-and-code-first-migrations
         - debugging-and-error-recovery
         - deprecation-and-migration
@@ -35,10 +36,12 @@ body:
         - observability-and-instrumentation
         - performance-optimization
         - planning-and-task-breakdown
+        - redis-and-distributed-caching
         - security-and-hardening
         - shipping-and-launch
         - source-driven-development
         - spec-driven-development
+        - system-design-and-scaling
         - test-driven-development
         - using-agent-skills
         - other / not sure

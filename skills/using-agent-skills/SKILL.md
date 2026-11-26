@@ -21,6 +21,9 @@ Task arrives
     ├── New service/feature/change? ───→ spec-driven-development
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
+    ├── Planning high-scale design? ───→ system-design-and-scaling
+    │   ├── Redis / caching / locks? ──→ redis-and-distributed-caching
+    │   └── SQL/NoSQL/sharding/TSDB? ──→ data-storage-sharding-and-nosql
     ├── Implementing code? ────────────→ incremental-implementation
     │   ├── API / contract work? ─────→ api-and-interface-design
     │   ├── Kafka / RabbitMQ / sagas? ─→ microservices-and-event-driven
@@ -173,6 +176,9 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Define | spec-driven-development | Requirements and acceptance criteria before code |
 | Define | constraint-driven-development | Written quality bar with automated gates and floor guards |
 | Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
+| Design | system-design-and-scaling | Capacity math, scale-up tiers, L4/L7 LBs, CDN, rate limiters, Snowflake IDs, SPOF audits |
+| Design | redis-and-distributed-caching | Redis data structures, L1/L2 caching, penetration/breakdown/avalanche defenses, distributed locks |
+| Design | data-storage-sharding-and-nosql | SQL vs. NoSQL vs. Time-Series selection, read replicas, partitioning, sharding, quorum math |
 | Build | incremental-implementation | Thin vertical slices, test each before expanding |
 | Build | source-driven-development | Verify against official docs before implementing |
 | Build | doubt-driven-development | Adversarial fresh-context review of every non-trivial decision |

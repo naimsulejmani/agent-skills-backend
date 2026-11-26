@@ -25,6 +25,9 @@ The agent should automatically map user intent to backend skills:
 
 - Feature / new backend service or endpoint → `spec-driven-development`, then `incremental-implementation`, `test-driven-development`
 - Planning / task breakdown → `planning-and-task-breakdown`
+- System design, capacity math, load balancers, CDN, rate limiters, scaling → `system-design-and-scaling`
+- Redis architecture, data structures, cache penetration/avalanche/breakdown, distributed locks → `redis-and-distributed-caching`
+- SQL vs. NoSQL vs. Time-Series, read replicas, partitioning, sharding, quorum math → `data-storage-sharding-and-nosql`
 - Bug / failure / unexpected runtime or DB behavior → `debugging-and-error-recovery`
 - Code review → `code-review-and-quality`
 - Refactoring / simplification → `code-simplification`

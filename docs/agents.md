@@ -8,6 +8,7 @@ Specialist personas that play a single role with a single perspective. Each pers
 | [security-auditor](../agents/security-auditor.md) | Security Engineer | Vulnerability detection, OWASP Top 10 & API Security audit |
 | [test-engineer](../agents/test-engineer.md) | QA Engineer | Test strategy, Testcontainers/API coverage, Prove-It pattern |
 | [backend-performance-auditor](../agents/backend-performance-auditor.md) | Backend Performance Engineer | API latency, SQL query plans, pooling, caching, runtime profiling |
+| [system-architect](../agents/system-architect.md) | Principal System Architect | Capacity math, scaling tiers, Redis/CDN/LB/sharding/NoSQL/Time-Series design & SPOF audits |
 
 ## How personas relate to skills and commands
 
@@ -30,11 +31,13 @@ Pick this when you want one perspective on the current change and the user is in
 - "Are there security issues in `auth.go`?" → invoke `security-auditor` directly
 - "What tests are missing for the checkout service?" → invoke `test-engineer` directly
 - "Audit p95 latency and SQL queries on the orders endpoint" → invoke `backend-performance-auditor` directly
+- "Design a scalable architecture for 1M users with Redis, CDN, and sharding" → invoke `system-architect` directly
 
 ### Slash command (single persona behind it)
 Pick this when there's a repeatable workflow you'd otherwise re-explain every time.
 
 - `/perf` → wraps `backend-performance-auditor` for backend performance audits on APIs, queries, and profiling reports
+- `/design` → wraps `system-architect` for pre-implementation system design, capacity planning, and scaling reviews
 
 `/review` and `/test` are not persona wrappers. They run the `code-review-and-quality` and `test-driven-development` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
 

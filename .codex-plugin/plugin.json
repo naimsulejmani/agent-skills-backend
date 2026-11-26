@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Agent Skills Backend",
     "shortDescription": "Senior backend-engineer workflows for AI coding agents: spec, plan, build, test, review, ship.",
-    "longDescription": "Agent Skills Backend bundles 26 backend-focused engineering workflows (adapted from addyosmani/agent-skills and extended for microservices, Kafka/RabbitMQ, transactional outbox, code-first migrations, and SonarQube quality gates) with idiomatic C#, Java, Go, TypeScript, and JavaScript examples.",
+    "longDescription": "Agent Skills Backend bundles 29 backend-focused engineering workflows covering APIs, system design and scaling (LB, CDN, rate limiters, sharding, NoSQL, Time-Series, Redis), microservices (Kafka/RabbitMQ), transactional outbox, code-first migrations, and SonarQube quality gates across C#, Java, Go, TypeScript, and JavaScript.",
     "developerName": "Naim Sulejmani",
     "category": "Productivity",
     "capabilities": [

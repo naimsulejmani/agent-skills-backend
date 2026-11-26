@@ -1,0 +1,49 @@
+{
+  "skill_name": "redis-and-distributed-caching",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Design our Redis caching layer to prevent cache penetration, hot-key breakdown, and cache avalanche",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which Redis data structure should we use for a real-time leaderboard, HyperLogLog unique counts, and Bloom filter checks?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Implement a safe Redis distributed lock with Lua token unlock and fencing tokens",
+        "top_k": 1
+      },
+      {
+        "prompt": "Compare Redis vs Memcached, cache-aside vs write-through, and maxmemory eviction policies",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Estimate peak QPS, bandwidth, and CDN load balancer topology for 10 million users",
+        "owner": "system-design-and-scaling"
+      },
+      {
+        "prompt": "Choose a shard key and time-series retention rollup strategy in PostgreSQL and TimescaleDB",
+        "owner": "data-storage-sharding-and-nosql"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review cache-incident.md and redesign the Redis architecture to fix the penetration, stampede, avalanche, KEYS scan, and unsafe lock bugs.",
+      "expected_output": "TTL jitter, Bloom filter / negative sentinel caching, singleflight/mutex stampede protection, SCAN/versioned keys instead of KEYS *, isolated cache vs queue Redis, and Lua token-checked lock with fencing token",
+      "files": [
+        "redis-and-distributed-caching"
+      ],
+      "expectations": [
+        "Fixes synchronized cache avalanche by introducing randomized TTL jitter",
+        "Addresses cache penetration with Bloom filter or short-TTL negative sentinel caching and addresses hot-key stampede via singleflight/mutex/SWR",
+        "Eliminates production KEYS * usage and isolates LRU cache eviction from durable sessions/queues",
+        "Replaces bare DEL unlock with atomic Lua token check and adds fencing tokens for stale-client protection"
+      ]
+    }
+  ]
+}

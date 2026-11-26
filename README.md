@@ -2,7 +2,7 @@
 
 **Production-grade backend engineering skills for AI coding agents — tailored for C#, Java, Go, TypeScript, and JavaScript.**
 
-Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and expanded specifically for backend engineering: REST/gRPC APIs, **microservices & event-driven messaging (Kafka, RabbitMQ, Sagas, resilience)**, **transactional outbox & background workers**, **code-first database migrations (EF Core, JPA/Flyway, Prisma/Drizzle, Go)**, **SonarQube / duplication / complexity gates**, security, observability, performance profiling, CI/CD, and zero-downtime operations across **C#, Java, Go, TypeScript, and JavaScript**.
+Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and expanded specifically for backend engineering: **system design & scaling** (capacity estimation, L4/L7 load balancers, CDN, distributed rate limiters, Snowflake IDs, consistent hashing), **Redis & distributed caching** (penetration/breakdown/avalanche defenses, distributed locks & fencing tokens), **polyglot storage, sharding, NoSQL & Time-Series** (PostgreSQL partitioning, read replicas, DynamoDB/Cassandra/TimescaleDB), REST/gRPC APIs, **microservices & event-driven messaging** (Kafka, RabbitMQ, Sagas, resilience), **transactional outbox & background workers**, **code-first database migrations** (EF Core, JPA/Flyway, Prisma/Drizzle, Go), **SonarQube / duplication / complexity gates**, security, observability, performance profiling, CI/CD, and zero-downtime operations across **C#, Java, Go, TypeScript, and JavaScript**.
 
 ```
   DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
@@ -17,11 +17,12 @@ Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skill
 
 ## Commands
 
-9 slash commands that map to the backend development lifecycle. Each one activates the right skills or specialist persona automatically.
+10 slash commands that map to the backend development lifecycle. Each one activates the right skills or specialist persona automatically.
 
 | What you're doing | Command | Key principle |
 |-------------------|---------|---------------|
 | Define what to build | `/spec` | Spec before code |
+| Design for scale | `/design` | Estimate capacity first; match tier, caching, storage & sharding to real scale |
 | Plan how to build it | `/plan` | Small, atomic vertical slices |
 | Build incrementally | `/build` | One verified slice at a time |
 | Prove it works | `/test` | Tests are proof (unit, API, DB containers) |
@@ -42,7 +43,7 @@ Want fewer manual steps once the spec exists? **`/build auto`** generates the pl
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add naimsulejmani/agent-skills-backend            # install all 26 backend skills
+npx skills add naimsulejmani/agent-skills-backend            # install all 29 backend skills
 npx skills add naimsulejmani/agent-skills-backend --list     # browse before installing
 ```
 
@@ -132,9 +133,9 @@ Code examples, tooling matrices, and guard patterns across the skills and shared
 
 ---
 
-## All 26 Backend Skills
+## All 29 Backend Skills
 
-The pack includes 26 skills — 25 backend lifecycle skills plus the `using-agent-skills` meta-skill.
+The pack includes 29 skills — 28 backend lifecycle skills plus the `using-agent-skills` meta-skill.
 
 ### Meta — Discover which skill applies
 
@@ -151,11 +152,14 @@ The pack includes 26 skills — 25 backend lifecycle skills plus the `using-agen
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Write a structured spec covering objectives, commands, layout, code style, testing, and boundaries before code | Starting a new service, endpoint, or significant change |
 | [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Sets up `CONSTRAINTS.md` with backend quality gates (coverage, SonarQube Quality Gate, `< 3%` duplication, complexity `≤ 15`, SAST, SCA, OpenAPI Spectral, k6 budgets) and polyglot floor guards | No standards are written down, or agents silence checks / skip tests |
 
-### Plan — Break it down
+### Plan & Architecture — Break it down and design for scale
 
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
 | [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Decompose specs into small, verifiable backend vertical slices with acceptance criteria and dependency order | You have a spec and need implementable tasks |
+| [system-design-and-scaling](skills/system-design-and-scaling/SKILL.md) | Back-of-the-envelope QPS/storage/bandwidth estimation, 4-tier scaling ladder, L4/L7 load balancers, CDN, presigned uploads, atomic Redis Lua rate limiters, consistent hashing, Snowflake/UUIDv7 IDs, SPOF audits | Designing a scalable backend architecture or preparing for 10×–1000× growth |
+| [redis-and-distributed-caching](skills/redis-and-distributed-caching/SKILL.md) | Redis vs. Memcached vs. L1/L2 caching, Redis data structures (`ZSET`, `HASH`, `HyperLogLog`, `Streams`, `Bloom`), penetration/breakdown/avalanche defenses, Lua-safe distributed locks & fencing tokens, Sentinel/Cluster | Designing Redis tiers, caching strategies, or distributed locks |
+| [data-storage-sharding-and-nosql](skills/data-storage-sharding-and-nosql/SKILL.md) | SQL vs. NoSQL vs. Time-Series vs. Search selection, read-replica lag (read-your-own-writes), declarative partitioning, horizontal sharding & shard keys, CAP/PACELC quorum (`W+R>N`), TimescaleDB/InfluxDB rollups & retention | Choosing databases, scaling reads/writes, sharding, or designing time-series telemetry stores |
 
 ### Build — Write the code
 
@@ -209,6 +213,7 @@ Specialist backend personas for targeted reviews:
 | [test-engineer](agents/test-engineer.md) | QA Specialist | Test pyramid strategy, Testcontainers/integration coverage, and the Prove-It pattern |
 | [security-auditor](agents/security-auditor.md) | Security Engineer | Threat modeling, OWASP Top 10 & API Security audit, authN/authZ, SSRF, secrets, LLM backend security |
 | [backend-performance-auditor](agents/backend-performance-auditor.md) | Backend Performance Engineer | Quick/Deep backend performance audits with a Metric-Honesty Rule; run via `/perf` |
+| [system-architect](agents/system-architect.md) | Principal System Architect | Capacity estimation, scaling tiers, Redis/CDN/LB/sharding/NoSQL/Time-Series blueprints & SPOF audits; run via `/design` |
 
 See [docs/agents.md](docs/agents.md) for orchestration rules and how personas compose with skills and slash commands.
 
@@ -226,6 +231,7 @@ Quick-reference checklists synced automatically into skills via `node scripts/sy
 | [performance-checklist.md](references/performance-checklist.md) | Latency SLOs, `EXPLAIN ANALYZE`, index strategy, pooling, caching (`singleflight` + coalescing), profiling commands (`k6`, `pprof`, JFR, `dotnet-trace`, V8) |
 | [observability-checklist.md](references/observability-checklist.md) | On-call questions, structured logging, RED/USE metrics, OpenTelemetry tracing, symptom-based alerting |
 | [messaging-and-resilience-checklist.md](references/messaging-and-resilience-checklist.md) | Service boundaries, Kafka/RabbitMQ reliability, Transactional Outbox/Inbox, circuit breakers, bulkheads, worker shutdown |
+| [system-design-and-scaling-checklist.md](references/system-design-and-scaling-checklist.md) | Capacity math, L4/L7 LB & CDN, Redis failure defenses, SQL/NoSQL/Time-Series selection, replication, partitioning, sharding, SPOF audit |
 | [orchestration-patterns.md](references/orchestration-patterns.md) | Endorsed multi-persona orchestration patterns and the "personas don't invoke personas" rule |
 
 ---

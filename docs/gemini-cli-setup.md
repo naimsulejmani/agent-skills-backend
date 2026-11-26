@@ -107,7 +107,7 @@ This is useful when you want to ensure a specific workflow is followed without w
 
 ## Slash Commands
 
-The repo ships 9 slash commands under `.gemini/commands/`: 8 lifecycle commands plus the `/perf` backend performance audit. Gemini CLI auto-discovers them when you run from the project root.
+The repo ships 10 slash commands under `.gemini/commands/`: 8 lifecycle commands plus the `/design` system-architecture review and `/perf` backend performance audit. Gemini CLI auto-discovers them when you run from the project root.
 
 | Command | What it does |
 |---------|--------------|
@@ -119,6 +119,7 @@ The repo ships 9 slash commands under `.gemini/commands/`: 8 lifecycle commands 
 | `/review` | Five-axis code review |
 | `/code-simplify` | Reduce complexity without changing behavior |
 | `/ship` | Pre-launch checklist via parallel persona fan-out |
+| `/design` | Run a backend system design and scaling review (capacity math, LB/CDN, Redis, storage/sharding/NoSQL/Time-Series) |
 | `/perf` | Audit backend services for latency, SQL plans, pooling, caching, and runtime bottlenecks |
 
 Each command invokes the corresponding skill automatically — no manual skill loading required.

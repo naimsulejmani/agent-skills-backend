@@ -7,13 +7,13 @@ This is the `agent-skills-backend` project — a backend-focused collection of p
 ## Project Structure
 
 ```
-skills/           → Core backend skills (26 SKILL.md directories)
-agents/           → Reusable backend personas (code-reviewer, test-engineer, security-auditor, backend-performance-auditor)
+skills/           → Core backend skills (29 SKILL.md directories)
+agents/           → Reusable backend personas (code-reviewer, test-engineer, security-auditor, backend-performance-auditor, system-architect)
 hooks/            → Session lifecycle hooks
-.claude/commands/ → Slash commands (/spec, /plan, /build, /test, /constraints, /review, /code-simplify, /perf, /ship)
+.claude/commands/ → Slash commands (/spec, /design, /plan, /build, /test, /constraints, /review, /code-simplify, /perf, /ship)
 .gemini/commands/ → Gemini CLI TOML command wrappers (exact parity with .claude/commands/)
 commands/         → Antigravity / root TOML command wrappers (exact parity with .claude/commands/)
-references/       → Supplementary checklists (definition-of-done, testing, performance, security, observability, messaging-and-resilience, orchestration)
+references/       → Supplementary checklists (definition-of-done, testing, performance, security, observability, messaging-and-resilience, system-design-and-scaling, orchestration)
 evals/            → Skill eval cases + framework (see evals/README.md)
 docs/             → Setup guides for different tools
 ```
@@ -22,7 +22,7 @@ docs/             → Setup guides for different tools
 
 **Meta:** using-agent-skills
 **Define:** interview-me, idea-refine, spec-driven-development, constraint-driven-development
-**Plan:** planning-and-task-breakdown
+**Plan & Architecture:** planning-and-task-breakdown, system-design-and-scaling, redis-and-distributed-caching, data-storage-sharding-and-nosql
 **Build:** incremental-implementation, test-driven-development, context-engineering, source-driven-development, doubt-driven-development, api-and-interface-design, microservices-and-event-driven, background-jobs-and-workers, database-and-code-first-migrations
 **Verify:** debugging-and-error-recovery
 **Review:** code-review-and-quality, code-simplification, security-and-hardening, performance-optimization

@@ -1,0 +1,49 @@
+{
+  "skill_name": "data-storage-sharding-and-nosql",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Should we choose PostgreSQL, MongoDB, Cassandra, or TimescaleDB for this workload?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design our database partitioning and horizontal sharding strategy with a hotspot-free shard key",
+        "top_k": 1
+      },
+      {
+        "prompt": "How do we handle read replica replication lag and read-your-own-writes consistency?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design a time-series database schema with downsampling rollups, compression, and retention for IoT metrics",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Generate an EF Core code-first migration and check for table locks in DDL",
+        "owner": "database-and-code-first-migrations"
+      },
+      {
+        "prompt": "Prevent Redis cache penetration, hot-key stampede, and cache avalanche",
+        "owner": "redis-and-distributed-caching"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review storage-brief.md and recommend the storage engines, read-replica lag mitigation, partitioning/sharding strategy, and time-series retention plan.",
+      "expected_output": "Polyglot storage selection (Postgres for OLTP + TimescaleDB/time-series for telemetry + OpenSearch as secondary search index), read-your-own-writes routing, tenant-based shard key vs time-based local partitioning, and rollups/retention",
+      "files": [
+        "data-storage-sharding-and-nosql"
+      ],
+      "expectations": [
+        "Rejects using Elasticsearch as the primary source of truth and keeps an ACID relational store authoritative for billing",
+        "Rejects sharding by created_at timestamp due to hot-tail write hotspots and distinguishes local time partitioning from horizontal sharding",
+        "Addresses read-replica replication lag with read-your-own-writes primary routing or LSN pinning",
+        "Designs time-series storage with chunked partitioning, compression, downsampling rollups, bounded tag cardinality, and automated retention drop"
+      ]
+    }
+  ]
+}

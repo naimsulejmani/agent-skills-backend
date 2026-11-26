@@ -1,0 +1,49 @@
+{
+  "skill_name": "system-design-and-scaling",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Estimate QPS, peak QPS, storage, and bandwidth to scale our service from 10K to 10M users",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design a distributed token bucket rate limiter and Snowflake unique ID generator for high traffic",
+        "top_k": 1
+      },
+      {
+        "prompt": "Should we use an L4 or L7 load balancer, CDN edge caching, and presigned uploads for our media platform?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Run a system design scaling review and identify single points of failure for our flash sale architecture",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Defend our Redis cluster against cache penetration, hot-key breakdown, and cache avalanche",
+        "owner": "redis-and-distributed-caching"
+      },
+      {
+        "prompt": "Choose between PostgreSQL, Cassandra, and TimescaleDB and design our shard key",
+        "owner": "data-storage-sharding-and-nosql"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review scale-brief.md and produce a capacity estimate, scaling tier plan, load balancer/CDN/rate-limiter design, and SPOF audit.",
+      "expected_output": "Back-of-the-envelope QPS/peak QPS/storage/bandwidth math, stateless horizontal tier behind L7 LB + CDN + presigned S3 uploads, atomic Redis rate limiter, time-ordered IDs, and SPOF remediation",
+      "files": [
+        "system-design-and-scaling"
+      ],
+      "expectations": [
+        "Calculates average QPS, peak QPS, storage growth, and bandwidth explicitly before choosing components",
+        "Replaces sticky in-memory sessions and API-proxied file uploads with stateless servers and direct-to-object-storage presigned URLs + CDN",
+        "Replaces per-instance memory rate limiting with an atomic shared-store (Redis + Lua) limiter and chooses time-ordered distributed IDs",
+        "Audits single points of failure and avoids premature sharding or multi-region active-active complexity where earlier tiers suffice"
+      ]
+    }
+  ]
+}
