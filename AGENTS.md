@@ -29,6 +29,10 @@ The agent should automatically map user intent to backend skills:
 - Code review → `code-review-and-quality`
 - Refactoring / simplification → `code-simplification`
 - API, gRPC, GraphQL, or service contract design → `api-and-interface-design`
+- Microservices, Kafka, RabbitMQ, sagas, circuit breakers, bulkheads → `microservices-and-event-driven`
+- Transactional outbox, inbox deduplication, background workers, cron jobs → `background-jobs-and-workers`
+- Code-first entities, EF Core / JPA / Prisma / Drizzle / Go migrations → `database-and-code-first-migrations`
+- SonarQube quality gate, duplication `< 3%`, complexity thresholds → `constraint-driven-development` + `ci-cd-and-automation`
 - Security audit / authN / authZ / SSRF / supply-chain review → `security-and-hardening`
 - Latency, SQL query plan, pooling, or caching optimization → `performance-optimization`
 - Logging, metrics, tracing, alerts → `observability-and-instrumentation`

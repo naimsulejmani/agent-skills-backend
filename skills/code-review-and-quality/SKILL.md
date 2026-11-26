@@ -54,7 +54,9 @@ Does the change fit the system's design?
 
 - Does it follow existing patterns or introduce a new one? If new, is it justified?
 - Does it maintain clean module boundaries?
-- Is there code duplication that should be shared?
+- **No copy-paste duplication:** Check for duplicated business logic or near-duplicate helpers (target **< 3% duplicated lines** on new code — SonarQube's Clean-as-You-Code standard). Extract canonical shared logic rather than duplicating across handlers, while avoiding tight coupling across distinct service boundaries.
+- **Cognitive complexity stays bounded (≤ 15 per function):** If SonarQube, Roslyn, Checkstyle, `gocyclo`/`gocognit`, or ESLint flags high complexity, decompose before merge instead of adding `NOSONAR` or linter suppressions.
+- **SonarQube / static gate clean:** Zero new bugs, zero new vulnerabilities, zero unreviewed Security Hotspots, Maintainability Rating A.
 - Are dependencies flowing in the right direction (no circular dependencies)?
 - Is the abstraction level appropriate (not over-engineered, not too coupled)?
 - **Does this refactor reduce complexity or just relocate it?** Count the concepts a reader must hold to follow the change. If a "cleaner" version leaves that count unchanged, it isn't cleaner — prefer the restructuring that makes whole branches, modes, or layers disappear over one that re-centralizes the same logic. Prefer deleting an abstraction to polishing it.
@@ -80,10 +82,11 @@ For detailed profiling and optimization, see `performance-optimization`. Does th
 
 - Any N+1 query patterns?
 - Any unbounded loops or unconstrained data fetching?
-- Any synchronous operations that should be async?
-- Any unnecessary re-renders in UI components?
+- Any synchronous/blocking I/O on async threads or event loops?
+- Any external HTTP/broker call held inside an open database transaction (missing transactional outbox)?
 - Any missing pagination on list endpoints?
-- Any large objects created in hot paths?
+- Any large allocations or unstreamed exports in hot paths?
+- Any unreviewed code-first migration SQL that locks tables or drops columns silently?
 
 ## Structural Remedies
 
@@ -199,11 +202,10 @@ This prevents authors from treating all feedback as mandatory and wasting time o
 Check the author's verification story:
 
 ```
-- What tests were run?
-- Did the build pass?
-- Was the change tested manually?
-- Are there screenshots for UI changes?
-- Is there a before/after comparison?
+- What unit and integration tests were run?
+- Did the build, linter, and SonarQube / duplication gates pass?
+- Was generated migration SQL inspected (if schema changed)?
+- Is there a before/after benchmark comparison (if performance changed)?
 ```
 
 Before you run tests or probes yourself, confirm the checkout is clean and on the reviewed ref (`git status --short` is empty and `git rev-parse HEAD` matches the PR head), and name that ref in the review. A working copy can hold uncommitted edits from another session, so evidence from it may describe code that is not in the change.
@@ -247,7 +249,7 @@ Don't leave dead code lying around — it confuses future readers and agents. Bu
 ```
 DEAD CODE IDENTIFIED:
 - formatLegacyDate() in src/utils/date.ts — replaced by formatDate()
-- OldTaskCard component in src/components/ — replaced by TaskCard
+- LegacyInvoiceWorker in src/workers/ — replaced by OutboxInvoiceRelay
 - LEGACY_API_URL constant in src/config.ts — no remaining references
 → Safe to remove these?
 ```
@@ -287,10 +289,10 @@ When reviewing code — whether written by you, another agent, or a human:
 Part of code review is dependency review:
 
 **Before adding any dependency:**
-1. Does the existing stack solve this? (Often it does.)
-2. How large is the dependency? (Check bundle impact.)
-3. Is it actively maintained? (Check last commit, open issues.)
-4. Does it have known vulnerabilities? (`npm audit`)
+1. Does the existing stack or standard library solve this? (Often it does.)
+2. What is its transitive dependency footprint and runtime/image impact?
+3. Is it actively maintained? (Check release cadence, open issues, security response.)
+4. Does it have known vulnerabilities? (`dotnet list --vulnerable`, `govulncheck`, `osv-scanner`, `npm audit`)
 5. What's the license? (Must be compatible with the project.)
 
 **Rule:** Prefer standard library and existing utilities over new dependencies. Every dependency is a liability.

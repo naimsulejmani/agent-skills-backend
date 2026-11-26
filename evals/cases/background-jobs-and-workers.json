@@ -1,0 +1,49 @@
+{
+  "skill_name": "background-jobs-and-workers",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Implement a transactional outbox table and polling relay worker so DB commits and event publishes stay atomic",
+        "top_k": 1
+      },
+      {
+        "prompt": "Move PDF invoice generation out of the HTTP handler into a durable background job queue with retries and graceful shutdown",
+        "top_k": 1
+      },
+      {
+        "prompt": "Our cron scheduled job runs four times across Kubernetes replicas — add a distributed lease lock",
+        "top_k": 1
+      },
+      {
+        "prompt": "Build an idempotent inbox deduplication table for our background worker service",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Configure Kafka partition keys, consumer groups, and RabbitMQ dead-letter exchanges",
+        "owner": "microservices-and-event-driven"
+      },
+      {
+        "prompt": "Generate a code-first EF Core migration for adding a tenant column",
+        "owner": "database-and-code-first-migrations"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review worker-brief.md and redesign the webhook dispatch and nightly billing cron job using transactional outbox, idempotent processing, distributed scheduling lock, and graceful worker shutdown.",
+      "expected_output": "Transactional outbox in the same DB transaction, FOR UPDATE SKIP LOCKED relay, idempotent inbox/job keys, distributed cron lease, bounded retries + DLQ, and SIGTERM drain",
+      "files": [
+        "background-jobs-and-workers"
+      ],
+      "expectations": [
+        "Replaces fire-and-forget background task after DB commit with a transactional outbox row committed in the same transaction",
+        "Uses FOR UPDATE SKIP LOCKED or CDC so multiple relay instances do not double-claim rows",
+        "Adds a distributed lock/lease (such as ShedLock or DB lease) and idempotent window keys for the multi-replica nightly billing cron",
+        "Separates transient vs permanent errors, caps retries, routes poison jobs to DLQ, and drains in-flight jobs on SIGTERM"
+      ]
+    }
+  ]
+}

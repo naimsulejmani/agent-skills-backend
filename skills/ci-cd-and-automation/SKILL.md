@@ -38,7 +38,9 @@ Pull Request Opened
 │   ↓ pass            │
 │   CONTRACT CHECK    │  spectral lint openapi.yaml / buf breaking
 │   ↓ pass            │
-│   INTEGRATION / DB  │  Postgres service or Testcontainers + migration up/down
+│   INTEGRATION / DB  │  Postgres service / Testcontainers + code-first migration check
+│   ↓ pass            │
+│   SONARQUBE & DUP   │  SonarQube Quality Gate (0 bugs/vulns, <3% dup, ≥80% new cov)
 │   ↓ pass            │
 │   SECURITY & SCA    │  semgrep, gitleaks --redact, osv-scanner / govulncheck
 │   ↓ pass            │
@@ -139,6 +141,38 @@ jobs:
 ```
 
 > **Note:** Even for ephemeral CI test databases, pass credentials via Secrets rather than hardcoding literals.
+
+### SonarQube / SonarCloud Quality Gate & Duplication Check
+
+Run SonarQube with `fetch-depth: 0` (full git history so New Code / PR blame works) and `sonar.qualitygate.wait=true` so failing gates block merge automatically:
+
+| Stack | Coverage Artifact | Scanner Command |
+|---|---|---|
+| **C# / .NET** | OpenCover / Cobertura XML | `dotnet sonarscanner begin ...` → `dotnet build` → `dotnet test` → `dotnet sonarscanner end` |
+| **Java (Gradle / Maven)** | JaCoCo XML (`jacocoTestReport`) | `./gradlew test jacocoTestReport sonar -Dsonar.qualitygate.wait=true` |
+| **Go** | `go test -coverprofile=coverage.out ./...` | `sonar-scanner -Dsonar.go.coverage.reportPaths=coverage.out -Dsonar.qualitygate.wait=true` |
+| **Node (TS/JS)** | `lcov.info` (`vitest --coverage`) | `sonar-scanner -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.qualitygate.wait=true` |
+
+```yaml
+  sonarqube:
+    runs-on: ubuntu-latest
+    needs: [quality]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Required for accurate New Code & blame detection
+      - name: SonarQube Scan & Quality Gate
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+```
+
+If SonarQube is not yet provisioned, enforce code duplication in CI immediately with `npx jscpd --threshold 3 --exitCode 1 src/`.
 
 ### Container Build & Image Vulnerability Scan
 

@@ -2,7 +2,7 @@
 
 **Production-grade backend engineering skills for AI coding agents — tailored for C#, Java, Go, TypeScript, and JavaScript.**
 
-Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and focused exclusively on backend engineering: APIs, databases, distributed services, concurrency, security, observability, performance profiling, CI/CD, and zero-downtime operations. All frontend-only workflows (UI components, browser DevTools, accessibility) have been removed, and code examples have been rewritten into idiomatic backend C# (.NET), Java (Spring Boot), Go, TypeScript, and JavaScript (Node.js).
+Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and expanded specifically for backend engineering: REST/gRPC APIs, **microservices & event-driven messaging (Kafka, RabbitMQ, Sagas, resilience)**, **transactional outbox & background workers**, **code-first database migrations (EF Core, JPA/Flyway, Prisma/Drizzle, Go)**, **SonarQube / duplication / complexity gates**, security, observability, performance profiling, CI/CD, and zero-downtime operations across **C#, Java, Go, TypeScript, and JavaScript**.
 
 ```
   DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
@@ -42,7 +42,7 @@ Want fewer manual steps once the spec exists? **`/build auto`** generates the pl
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add naimsulejmani/agent-skills-backend            # install all 23 backend skills
+npx skills add naimsulejmani/agent-skills-backend            # install all 26 backend skills
 npx skills add naimsulejmani/agent-skills-backend --list     # browse before installing
 ```
 
@@ -132,9 +132,9 @@ Code examples, tooling matrices, and guard patterns across the skills and shared
 
 ---
 
-## All 23 Backend Skills
+## All 26 Backend Skills
 
-The pack includes 23 skills — 22 lifecycle skills plus the `using-agent-skills` meta-skill.
+The pack includes 26 skills — 25 backend lifecycle skills plus the `using-agent-skills` meta-skill.
 
 ### Meta — Discover which skill applies
 
@@ -149,7 +149,7 @@ The pack includes 23 skills — 22 lifecycle skills plus the `using-agent-skills
 | [interview-me](skills/interview-me/SKILL.md) | One-question-at-a-time interview until ~95% confidence about underlying intent | The ask is underspecified, or the user invokes "interview me" / "grill me" |
 | [idea-refine](skills/idea-refine/SKILL.md) | Structured divergent/convergent thinking to turn vague ideas into concrete proposals | Exploring rough architecture or product concepts |
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Write a structured spec covering objectives, commands, layout, code style, testing, and boundaries before code | Starting a new service, endpoint, or significant change |
-| [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Sets up `CONSTRAINTS.md` with backend quality gates (coverage, SAST, SCA, OpenAPI Spectral, k6 latency budgets) and polyglot floor guards | No standards are written down, or agents silence checks / skip tests |
+| [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Sets up `CONSTRAINTS.md` with backend quality gates (coverage, SonarQube Quality Gate, `< 3%` duplication, complexity `≤ 15`, SAST, SCA, OpenAPI Spectral, k6 budgets) and polyglot floor guards | No standards are written down, or agents silence checks / skip tests |
 
 ### Plan — Break it down
 
@@ -167,6 +167,9 @@ The pack includes 23 skills — 22 lifecycle skills plus the `using-agent-skills
 | [source-driven-development](skills/source-driven-development/SKILL.md) | Ground every framework/ORM/driver decision in official documentation (.NET, Spring, Go, Node.js, RFCs) | Writing authoritative, version-accurate framework code |
 | [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Adversarial fresh-context review of non-trivial decisions in-flight (CLAIM → EXTRACT → DOUBT → RECONCILE → STOP) | High-stakes, security-critical, or irreversible backend changes |
 | [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Contract-first REST/gRPC/GraphQL design, Hyrum's Law, error envelopes, boundary validation, atomic idempotency keys | Designing APIs, service boundaries, or public contracts |
+| [microservices-and-event-driven](skills/microservices-and-event-driven/SKILL.md) | Service/DB boundaries, Kafka (partitions, manual commits, DLT, Schema Registry), RabbitMQ (publisher confirms, prefetch QoS, DLX), Sagas, circuit breakers & bulkheads | Building microservices, event-driven messaging, or inter-service resilience |
+| [background-jobs-and-workers](skills/background-jobs-and-workers/SKILL.md) | Transactional Outbox (`FOR UPDATE SKIP LOCKED` / CDC), Idempotent Inbox, durable job queues (Hangfire/BullMQ/River), distributed cron locks (ShedLock), graceful `SIGTERM` drain | Offloading async work, building relays/workers, or multi-replica scheduled jobs |
+| [database-and-code-first-migrations](skills/database-and-code-first-migrations/SKILL.md) | Code-first entities & reviewed versioned migrations (EF Core, JPA/Flyway, Prisma/Drizzle, Go Atlas/Goose), explicit precision/UTC/concurrency tokens, zero-lock SQL review | Modeling schemas code-first, generating or reviewing DB migrations |
 
 ### Verify — Prove it works
 
@@ -222,6 +225,7 @@ Quick-reference checklists synced automatically into skills via `node scripts/sy
 | [security-checklist.md](references/security-checklist.md) | Threat modeling, staged-secret scan, authN/authZ, path containment (Go), CORS (C#), RFC 7807 errors (Java), multi-ecosystem dependency security |
 | [performance-checklist.md](references/performance-checklist.md) | Latency SLOs, `EXPLAIN ANALYZE`, index strategy, pooling, caching (`singleflight` + coalescing), profiling commands (`k6`, `pprof`, JFR, `dotnet-trace`, V8) |
 | [observability-checklist.md](references/observability-checklist.md) | On-call questions, structured logging, RED/USE metrics, OpenTelemetry tracing, symptom-based alerting |
+| [messaging-and-resilience-checklist.md](references/messaging-and-resilience-checklist.md) | Service boundaries, Kafka/RabbitMQ reliability, Transactional Outbox/Inbox, circuit breakers, bulkheads, worker shutdown |
 | [orchestration-patterns.md](references/orchestration-patterns.md) | Endorsed multi-persona orchestration patterns and the "personas don't invoke personas" rule |
 
 ---

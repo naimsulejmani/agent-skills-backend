@@ -93,8 +93,8 @@ const atBase = (l) => `${l.oldPath}:${l.line} (removed)`; // removed line, named
 const isTest = (f) => /\.(test|spec)\.|_test\.|test_|Tests?\.(cs|java)$/.test(f);
 const isConstraints = (f) => /CONSTRAINTS\.md$/.test(f);
 
-// 1. Silenced checker — covers TS/JS, Go, Java, C#, Semgrep, gitleaks, coverage.
-const SUPPRESSIONS = /@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|\/\/\s*nolint\b|@SuppressWarnings\b|#pragma\s+warning\s+disable|\[SuppressMessage\b|# *noqa|# *type: *ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable/;
+// 1. Silenced checker — covers TS/JS, Go, Java, C#, SonarQube (NOSONAR), Semgrep, gitleaks, coverage.
+const SUPPRESSIONS = /@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|\/\/\s*nolint\b|@SuppressWarnings\b|#pragma\s+warning\s+disable|\[SuppressMessage\b|\bNOSONAR\b|# *noqa|# *type: *ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable/;
 // 4. Unfinished work — covers TS/JS, C#, Java, Go.
 const STUBS = /throw new (Error|NotImplemented|NotImplementedException|UnsupportedOperationException)\b|panic\(\s*"not implemented"\s*\)|catch\s*\([^)]*\)\s*\{\s*\}|catch\s*\{\s*\}|\bTODO\b|\bpass\s*# *stub/;
 // 2. A test made easier (added skips) — covers TS/JS, Go, Java (JUnit), C# (xUnit/NUnit/MSTest).

@@ -7,13 +7,13 @@ This is the `agent-skills-backend` project — a backend-focused collection of p
 ## Project Structure
 
 ```
-skills/           → Core backend skills (23 SKILL.md directories)
+skills/           → Core backend skills (26 SKILL.md directories)
 agents/           → Reusable backend personas (code-reviewer, test-engineer, security-auditor, backend-performance-auditor)
 hooks/            → Session lifecycle hooks
 .claude/commands/ → Slash commands (/spec, /plan, /build, /test, /constraints, /review, /code-simplify, /perf, /ship)
 .gemini/commands/ → Gemini CLI TOML command wrappers (exact parity with .claude/commands/)
 commands/         → Antigravity / root TOML command wrappers (exact parity with .claude/commands/)
-references/       → Supplementary checklists (definition-of-done, testing, performance, security, observability, orchestration)
+references/       → Supplementary checklists (definition-of-done, testing, performance, security, observability, messaging-and-resilience, orchestration)
 evals/            → Skill eval cases + framework (see evals/README.md)
 docs/             → Setup guides for different tools
 ```
@@ -23,7 +23,7 @@ docs/             → Setup guides for different tools
 **Meta:** using-agent-skills
 **Define:** interview-me, idea-refine, spec-driven-development, constraint-driven-development
 **Plan:** planning-and-task-breakdown
-**Build:** incremental-implementation, test-driven-development, context-engineering, source-driven-development, doubt-driven-development, api-and-interface-design
+**Build:** incremental-implementation, test-driven-development, context-engineering, source-driven-development, doubt-driven-development, api-and-interface-design, microservices-and-event-driven, background-jobs-and-workers, database-and-code-first-migrations
 **Verify:** debugging-and-error-recovery
 **Review:** code-review-and-quality, code-simplification, security-and-hardening, performance-optimization
 **Ship:** git-workflow-and-versioning, ci-cd-and-automation, deprecation-and-migration, documentation-and-adrs, observability-and-instrumentation, shipping-and-launch

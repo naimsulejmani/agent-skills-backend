@@ -1,0 +1,49 @@
+{
+  "skill_name": "database-and-code-first-migrations",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Define the code-first EF Core entity configuration and generate a safe database migration for invoices",
+        "top_k": 1
+      },
+      {
+        "prompt": "Set up Spring Boot JPA entities with ddl-auto validate and Flyway migrations",
+        "top_k": 1
+      },
+      {
+        "prompt": "Review this generated Prisma / Drizzle migration SQL before running it in production",
+        "top_k": 1
+      },
+      {
+        "prompt": "Add optimistic concurrency versioning and explicit decimal precision to our code-first domain entities",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Plan a multi-release deprecation to sunset the v1 REST API",
+        "owner": "deprecation-and-migration"
+      },
+      {
+        "prompt": "Run EXPLAIN ANALYZE on this slow query to diagnose a sequential scan",
+        "owner": "performance-optimization"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit schema-brief.md and propose the proper code-first entity configuration, migration review checklist, and production migration execution flow.",
+      "expected_output": "Replaces EnsureCreated/ddl-auto update with versioned code-first migrations, explicit precision/timestamptz/optimistic concurrency, SQL lock/drop review, and dedicated deploy migration step",
+      "files": [
+        "database-and-code-first-migrations"
+      ],
+      "expectations": [
+        "Forbids running EnsureCreated, ddl-auto update, or concurrent MigrateAsync on web pod startup",
+        "Replaces float money column with explicit decimal/NUMERIC precision or integer minor units and adds optimistic concurrency token",
+        "Flags reviewing generated migration SQL for silent DROP+ADD data loss and locking CREATE INDEX without CONCURRENTLY",
+        "Requires immutable committed migrations and CI verification against a real database container"
+      ]
+    }
+  ]
+}

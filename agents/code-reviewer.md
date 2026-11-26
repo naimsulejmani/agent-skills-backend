@@ -26,9 +26,11 @@ Evaluate every change across these five dimensions:
 ### 3. Architecture
 - Does the change follow existing patterns or introduce a new one?
 - If a new pattern, is it justified and documented?
-- Are module boundaries maintained? Any circular dependencies?
-- Is the abstraction level appropriate (not over-engineered, not too coupled)?
-- Are dependencies flowing in the right direction?
+- Are module and microservice data boundaries maintained (no cross-service shared tables or circular dependencies)?
+- Is code duplication below threshold (< 3% duplicated lines on new code) with canonical helpers reused rather than copy-pasted?
+- Does cognitive complexity stay manageable (≤ 15 per function) with zero `NOSONAR` or unchecked linter suppressions?
+- Are code-first migration SQL diffs reviewed for table locks, silent column drops, and missing indexes?
+- Are DB mutations + broker publishes coordinated via transactional outbox (no dual-write)?
 
 ### 4. Security
 - Is user input validated and sanitized at system boundaries?

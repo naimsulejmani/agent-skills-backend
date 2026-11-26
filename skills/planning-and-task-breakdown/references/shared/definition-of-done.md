@@ -27,17 +27,19 @@ Apply this to every change before declaring it done.
 
 ### Quality
 - [ ] Code reveals intent through naming and structure; no comments needed to explain *what* it does
-- [ ] No duplicated business logic
+- [ ] No duplicated business logic (< 3% duplicated lines on new code; cognitive complexity ≤ 15)
+- [ ] Static quality gates pass (linter, formatter, SonarQube Quality Gate with zero new bugs/vulnerabilities/hotspots, no unchecked `NOSONAR` or linter suppressions)
 - [ ] No dead code, debug output, or commented-out blocks left behind
 - [ ] Changes are scoped to the task; no unrelated refactors snuck in
-- [ ] Linting and formatting pass
 
-The depth behind these items lives in `code-review-and-quality` (the five-axis review) and `code-simplification` (reducing complexity without changing behavior).
+The depth behind these items lives in `code-review-and-quality` (the five-axis review), `constraint-driven-development` (SonarQube/duplication/floor gates), and `code-simplification` (reducing complexity without changing behavior).
 
 ### Integration
 - [ ] Change works with the rest of the system, not just in isolation
-- [ ] Database migrations, config changes, and feature flags are accounted for
-- [ ] Backward compatibility considered for any public interface or API change
+- [ ] Code-first database migrations are generated, SQL-reviewed, tested against a real DB, and backward-compatible (`database-and-code-first-migrations`)
+- [ ] Cross-service events use transactional outbox + idempotent consumers rather than DB/broker dual-writes (`background-jobs-and-workers`, `microservices-and-event-driven`)
+- [ ] Config changes and feature flags are accounted for
+- [ ] Backward compatibility considered for any public API or event schema change
 
 ### Documentation
 - [ ] Public interfaces, APIs, and user-facing behavior are documented

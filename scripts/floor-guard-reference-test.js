@@ -172,6 +172,9 @@ const cases = [
   ['a C# NotImplementedException stub is a violation', 1, (root) => {
     fs.writeFileSync(path.join(root, 'OrdersService.cs'), 'throw new NotImplementedException();\n');
   }],
+  ['a SonarQube NOSONAR suppression is a violation', 1, (root) => {
+    fs.writeFileSync(path.join(root, 'BillingService.java'), 'int x = 1; // NOSONAR\n');
+  }],
 ];
 
 for (const [name, expectedExit, mutate] of cases) {

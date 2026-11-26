@@ -23,6 +23,9 @@ Task arrives
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
     ├── Implementing code? ────────────→ incremental-implementation
     │   ├── API / contract work? ─────→ api-and-interface-design
+    │   ├── Kafka / RabbitMQ / sagas? ─→ microservices-and-event-driven
+    │   ├── Outbox / workers / cron? ──→ background-jobs-and-workers
+    │   ├── Code-first entities / DDL? → database-and-code-first-migrations
     │   ├── Need better context? ─────→ context-engineering
     │   ├── Need doc-verified code? ───→ source-driven-development
     │   └── Stakes high / unfamiliar code? ──→ doubt-driven-development
@@ -175,6 +178,9 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Build | doubt-driven-development | Adversarial fresh-context review of every non-trivial decision |
 | Build | context-engineering | Right context at the right time |
 | Build | api-and-interface-design | Stable APIs, idempotency, and clear service contracts |
+| Build | microservices-and-event-driven | Kafka, RabbitMQ, sagas, service boundaries, circuit breakers, and bulkheads |
+| Build | background-jobs-and-workers | Transactional outbox, idempotent inbox, durable queues, distributed cron locks, SIGTERM drain |
+| Build | database-and-code-first-migrations | Code-first entity modeling, reviewed migrations (EF Core/JPA/Prisma/Go), concurrency tokens |
 | Verify | test-driven-development | Failing test first, then make it pass (unit, API, DB integration) |
 | Verify | debugging-and-error-recovery | Reproduce → localize → fix → guard |
 | Review | code-review-and-quality | Five-axis review with quality gates |

@@ -16,11 +16,13 @@ body:
       description: Which skill did not work as expected?
       options:
         - api-and-interface-design
+        - background-jobs-and-workers
         - ci-cd-and-automation
         - code-review-and-quality
         - code-simplification
         - constraint-driven-development
         - context-engineering
+        - database-and-code-first-migrations
         - debugging-and-error-recovery
         - deprecation-and-migration
         - documentation-and-adrs
@@ -29,6 +31,7 @@ body:
         - idea-refine
         - incremental-implementation
         - interview-me
+        - microservices-and-event-driven
         - observability-and-instrumentation
         - performance-optimization
         - planning-and-task-breakdown

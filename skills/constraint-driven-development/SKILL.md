@@ -59,7 +59,7 @@ Follow the one-question-at-a-time discipline from `interview-me`, with one chang
 
 ```
 Q1: Beyond the floor, which of these do you want enforced?
-    (a) Test coverage on changed lines
+    (a) Test coverage, duplication (< 3%), and SonarQube quality gate
     (b) Security & dependency scanning (SAST + CVE + secrets)
     (c) API contract & schema linting (OpenAPI / Protobuf)
     (d) Latency & load budgets (p95/p99 via k6 or benchmarks)
@@ -114,6 +114,8 @@ Last reviewed: 2026-08-08 by @owner
 | Lint | Zero errors from project config | `golangci-lint run` / `eslint .` / `./gradlew checkstyleMain` | every edit |
 | Secrets | No secrets in source | `gitleaks dir . --redact --no-banner` | every edit |
 | Coverage | Changed lines ≥ 80% covered | repo coverage command + git diff | task end, CI |
+| Duplication & Complexity | Duplicated lines < 3%, cognitive complexity ≤ 15 | `npx jscpd --threshold 3 src/` + SonarQube Quality Gate | task end, CI |
+| SonarQube Quality Gate | Clean as You Code: 0 new bugs/vulns, Rating A, < 3% dup | `sonar-scanner -Dsonar.qualitygate.wait=true` (or `quality-gate.mjs sonarqube`) | CI |
 | Security: code | Nothing at high or above | `semgrep scan --config p/default --strict --json > semgrep.json && node scripts/quality-gate.mjs semgrep semgrep.json` | CI |
 | Security: deps | Nothing at high or above | `osv-scanner scan source -r .` (or `govulncheck ./...` / `dotnet list package --vulnerable`) | CI |
 | API Contract | Zero OpenAPI errors | `spectral lint openapi.yaml -f json > spectral.json && node scripts/quality-gate.mjs spectral spectral.json` | task end, CI |
@@ -147,6 +149,8 @@ Picking a dimension means wiring a real tool — don't hand-roll checkers when d
 | Compile / Types | `dotnet build`, `javac`, `go vet`, `tsc` | `dotnet build -warnaserror` / `go vet ./...` / `tsc --noEmit` | any error |
 | Lint | `golangci-lint`, Checkstyle/SpotBugs, Roslyn, ESLint/Biome | `golangci-lint run` / `./gradlew check` / `eslint .` | any error |
 | Coverage | Coverlet (C#), JaCoCo (Java), `go test -cover`, Vitest/c8 | `go test -coverprofile=cover.out ./...` / `vitest run --coverage` | changed-line coverage |
+| Duplication | `jscpd` (polyglot) / PMD CPD (Java) / SonarQube | `npx jscpd --threshold 3 src/` | < 3% duplicated lines |
+| Static Quality Gate | SonarQube / SonarCloud (`dotnet-sonarscanner`, Gradle/Maven Sonar, `sonar-scanner`) | `sonar-scanner -Dsonar.qualitygate.wait=true` + `quality-gate.mjs sonarqube` | Quality Gate `OK` (0 new bugs/vulns, < 3% dup, Rating A, complexity ≤ 15) |
 | Security: code | Semgrep | `semgrep scan --config p/default --strict --json` + `quality-gate.mjs` | high / critical / `ERROR` |
 | Security: secrets | gitleaks | `gitleaks dir . --redact --no-banner` | any finding |
 | Security: deps | `osv-scanner`, `govulncheck`, `dotnet list --vulnerable`, `npm audit` | `osv-scanner scan source -r .` | high or above |
@@ -160,7 +164,7 @@ Five things that will bite you if you skip them:
 2. **Load tests need a running target.** Run `k6` against a local test container or staging URL; if the project is a library or batch CLI, use micro-benchmarks (`go test -bench`, JMH, BenchmarkDotNet) instead.
 3. **Scope expensive checks to the diff.** Run Semgrep or mutation testing on changed files rather than the whole monorepo so it stays fast.
 4. **Coverage needs no second test run.** Read the coverage report your test run already emits and intersect it with `git diff`.
-5. **Verify the gate fails closed.** `semgrep` and `spectral` can exit 0 or produce partial output; copy [scripts/quality-gate.mjs](scripts/quality-gate.mjs) into your project's `scripts/` directory so blocking findings exit `1` and unreadable/incomplete reports exit `2`.
+5. **Verify the gate fails closed.** `semgrep`, `spectral`, and SonarQube status checks can be bypassed if not wired strictly; copy [scripts/quality-gate.mjs](scripts/quality-gate.mjs) into your project's `scripts/` directory (`semgrep`, `spectral`, or `sonarqube`) so blocking findings exit `1` and unreadable/incomplete reports exit `2`.
 
 Wire commands into a `Makefile`, `Taskfile`, or `package.json` so they are reproducible without an agent:
 
@@ -217,6 +221,9 @@ Record where the project stands today in "Measured, not yet enforced" with a dir
 | Constraint | Default | Why this number |
 |------------|---------|-----------------|
 | Coverage of changed lines | ≥ 80% | High enough to force behavioral tests, allows trivial wiring/config |
+| Duplicated lines (new code) | < 3% | Matches SonarQube's Clean-as-You-Code gate; stops copy-paste drift |
+| Cognitive complexity per function | ≤ 15 | SonarQube default; keeps control flow readable during incidents |
+| SonarQube Quality Gate | `OK` (0 new bugs/vulns, Rating A) | Enforces unified maintainability, security hotspots, coverage, and duplication |
 | Project coverage | today's value, must not fall | Zero-friction adoption on legacy services |
 | Dependency vulnerabilities | nothing at high or above | Below that is mostly noise |
 | Read endpoint p95 | ≤ 150 ms | Keeps multi-hop API calls responsive |

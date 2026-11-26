@@ -1,0 +1,49 @@
+{
+  "skill_name": "microservices-and-event-driven",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Design the Kafka topics, partition keys, consumer groups, and dead-letter topic for our order events",
+        "top_k": 1
+      },
+      {
+        "prompt": "Configure RabbitMQ exchanges, publisher confirms, prefetch QoS, and dead-letter queues for billing",
+        "top_k": 1
+      },
+      {
+        "prompt": "How should we structure microservice boundaries and a saga with compensating actions between orders and inventory?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Add circuit breakers, bulkheads, and jittered retries to our inter-service HTTP calls",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Generate an EF Core code-first migration for the invoices table",
+        "owner": "database-and-code-first-migrations"
+      },
+      {
+        "prompt": "Optimize this slow N+1 SQL query with EXPLAIN ANALYZE",
+        "owner": "performance-optimization"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the architecture brief in architecture-brief.md and design the event-driven messaging topology, schema contract, saga compensations, and resilience controls.",
+      "expected_output": "Database-per-service boundaries, versioned event envelope, Kafka/RabbitMQ reliability controls (manual ack, DLQ/DLT, partition key), saga compensations, and timeout/retry/circuit-breaker policy",
+      "files": [
+        "microservices-and-event-driven"
+      ],
+      "expectations": [
+        "Rejects sharing database tables across Orders, Payments, and Inventory services",
+        "Specifies an event envelope with eventId, version, aggregateId, and trace/correlation headers",
+        "Configures manual offset commit or manual ack with DLQ/DLT routing and idempotent deduplication rather than auto-commit or infinite requeue",
+        "Defines compensating actions for failed inventory reservation after payment capture and includes timeouts, jittered retries, and circuit breakers"
+      ]
+    }
+  ]
+}
