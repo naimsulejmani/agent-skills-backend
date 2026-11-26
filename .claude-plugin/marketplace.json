@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "naimsulejmani-agent-skills-backend",
+  "description": "Production-grade backend engineering skills for AI coding agents across C#, Java, Go, TypeScript, and JavaScript.",
+  "owner": {
+    "name": "Naim Sulejmani",
+    "url": "https://github.com/naimsulejmani"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills-backend",
+      "version": "1.0.0",
+      "source": {
+        "source": "github",
+        "repo": "naimsulejmani/agent-skills-backend"
+      },
+      "description": "Production-grade backend engineering skills covering every phase of backend development: spec, plan, build, verify, review, and ship.",
+      "homepage": "https://github.com/naimsulejmani/agent-skills-backend",
+      "license": "MIT",
+      "keywords": ["skills", "agents", "backend", "csharp", "java", "golang", "typescript", "javascript", "spec", "tdd", "review", "ship"]
+    }
+  ]
+}

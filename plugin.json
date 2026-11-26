@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-skills-backend",
+  "version": "1.0.0",
+  "description": "Production-grade backend engineering skills for AI coding agents (C#, Java, Go, TypeScript, JavaScript) covering the full lifecycle from spec to ship.",
+  "author": { "name": "Naim Sulejmani", "url": "https://github.com/naimsulejmani" },
+  "homepage": "https://github.com/naimsulejmani/agent-skills-backend",
+  "repository": "https://github.com/naimsulejmani/agent-skills-backend",
+  "license": "MIT",
+  "keywords": ["skills", "backend", "engineering", "csharp", "java", "golang", "typescript", "javascript", "spec", "tdd", "review", "ship"]
+}

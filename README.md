@@ -1,0 +1,251 @@
+# Agent Skills Backend
+
+**Production-grade backend engineering skills for AI coding agents — tailored for C#, Java, Go, TypeScript, and JavaScript.**
+
+Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and focused exclusively on backend engineering: APIs, databases, distributed services, concurrency, security, observability, performance profiling, CI/CD, and zero-downtime operations. All frontend-only workflows (UI components, browser DevTools, accessibility) have been removed, and code examples have been rewritten into idiomatic backend C# (.NET), Java (Spring Boot), Go, TypeScript, and JavaScript (Node.js).
+
+```
+  DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
+ ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐
+ │ Idea │ ───▶ │ Spec │ ───▶ │ Code │ ───▶ │ Test │ ───▶ │  QA  │ ───▶ │  Go  │
+ │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
+ └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
+  /spec          /plan          /build        /test         /review       /ship
+```
+
+---
+
+## Commands
+
+9 slash commands that map to the backend development lifecycle. Each one activates the right skills or specialist persona automatically.
+
+| What you're doing | Command | Key principle |
+|-------------------|---------|---------------|
+| Define what to build | `/spec` | Spec before code |
+| Plan how to build it | `/plan` | Small, atomic vertical slices |
+| Build incrementally | `/build` | One verified slice at a time |
+| Prove it works | `/test` | Tests are proof (unit, API, DB containers) |
+| Set the quality bar | `/constraints` | Decide it once, enforce it everywhere |
+| Review before merge | `/review` | Five-axis review before merge |
+| Audit backend performance | `/perf` | Measure before you optimize (p95/p99, SQL plans, profiles) |
+| Simplify the code | `/code-simplify` | Clarity over cleverness |
+| Ship to production | `/ship` | Faster is safer, always reversible |
+
+In Claude Code these install as plugin commands. Where a built-in command has the same name (such as `/review`), use the namespaced form: `/agent-skills-backend:review`.
+
+Want fewer manual steps once the spec exists? **`/build auto`** generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously with TDD verification and per-task commits.
+
+---
+
+## Quick Start
+
+**Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
+
+```bash
+npx skills add naimsulejmani/agent-skills-backend            # install all 23 backend skills
+npx skills add naimsulejmani/agent-skills-backend --list     # browse before installing
+```
+
+Or install individual skills:
+
+```bash
+npx skills add naimsulejmani/agent-skills-backend --skill api-and-interface-design
+npx skills add naimsulejmani/agent-skills-backend --skill test-driven-development
+npx skills add naimsulejmani/agent-skills-backend --skill performance-optimization
+```
+
+<details>
+<summary><b>Claude Code (recommended)</b></summary>
+
+```
+/plugin marketplace add naimsulejmani/agent-skills-backend
+/plugin install agent-skills-backend@naimsulejmani-agent-skills-backend
+```
+
+**Local / development:**
+
+```bash
+git clone https://github.com/naimsulejmani/agent-skills-backend.git
+claude --plugin-dir ./agent-skills-backend
+```
+
+</details>
+
+<details>
+<summary><b>Antigravity CLI</b></summary>
+
+```bash
+agy plugin install https://github.com/naimsulejmani/agent-skills-backend.git
+```
+
+See [docs/antigravity-setup.md](docs/antigravity-setup.md).
+
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```bash
+gemini skills install https://github.com/naimsulejmani/agent-skills-backend.git --path skills
+```
+
+See [docs/gemini-cli-setup.md](docs/gemini-cli-setup.md).
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+codex plugin marketplace add naimsulejmani/agent-skills-backend
+codex plugin add agent-skills-backend@agent-skills-backend
+```
+
+See [docs/codex-setup.md](docs/codex-setup.md).
+
+</details>
+
+<details>
+<summary><b>Cursor / OpenCode / Windsurf / Copilot / Command Code</b></summary>
+
+Skills are plain Markdown under `skills/` and work with any agent that reads instruction files:
+- Cursor: [docs/cursor-setup.md](docs/cursor-setup.md)
+- OpenCode: [docs/opencode-setup.md](docs/opencode-setup.md)
+- GitHub Copilot: [docs/copilot-setup.md](docs/copilot-setup.md) & [docs/copilot-cli-setup.md](docs/copilot-cli-setup.md)
+- Windsurf: [docs/windsurf-setup.md](docs/windsurf-setup.md)
+- Command Code: [docs/commandcode-setup.md](docs/commandcode-setup.md)
+- Other hosts: [docs/getting-started.md](docs/getting-started.md) & [docs/other-hosts.md](docs/other-hosts.md)
+
+</details>
+
+---
+
+## Language Coverage
+
+Code examples, tooling matrices, and guard patterns across the skills and shared references cover five core backend ecosystems:
+
+- **C# / .NET** — ASP.NET Core, EF Core, Npgsql, xUnit, NSubstitute, `WebApplicationFactory`, `ILogger`, `dotnet-trace`
+- **Java** — Spring Boot, Spring Security, Spring Data JPA, HikariCP, JUnit 5, Mockito, Testcontainers, Micrometer, JFR
+- **Go** — `net/http` (`ServeMux`, `httptest`), `pgxpool`, `log/slog`, `singleflight`, `errgroup`, `testing`, `pprof`, `govulncheck`
+- **TypeScript** — Node.js backend services, Zod boundary validation, OpenTelemetry `NodeSDK`, Vitest, discriminated unions
+- **JavaScript** — Express/Fastify middleware, streaming NDJSON, Redis rate limiting, Supertest, `node:test`
+
+---
+
+## All 23 Backend Skills
+
+The pack includes 23 skills — 22 lifecycle skills plus the `using-agent-skills` meta-skill.
+
+### Meta — Discover which skill applies
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming backend work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
+
+### Define — Clarify what to build
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [interview-me](skills/interview-me/SKILL.md) | One-question-at-a-time interview until ~95% confidence about underlying intent | The ask is underspecified, or the user invokes "interview me" / "grill me" |
+| [idea-refine](skills/idea-refine/SKILL.md) | Structured divergent/convergent thinking to turn vague ideas into concrete proposals | Exploring rough architecture or product concepts |
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Write a structured spec covering objectives, commands, layout, code style, testing, and boundaries before code | Starting a new service, endpoint, or significant change |
+| [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Sets up `CONSTRAINTS.md` with backend quality gates (coverage, SAST, SCA, OpenAPI Spectral, k6 latency budgets) and polyglot floor guards | No standards are written down, or agents silence checks / skip tests |
+
+### Plan — Break it down
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Decompose specs into small, verifiable backend vertical slices with acceptance criteria and dependency order | You have a spec and need implementable tasks |
+
+### Build — Write the code
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [incremental-implementation](skills/incremental-implementation/SKILL.md) | Thin vertical slices — implement, test, verify, commit with feature flags, safe defaults, and rollback safety | Any change touching more than one file |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Red-Green-Refactor, backend test pyramid (80/15/5), Prove-It bug pattern, API & Testcontainers DB integration | Implementing logic, fixing bugs, or changing behavior |
+| [context-engineering](skills/context-engineering/SKILL.md) | Curate rules files, specs, source slices, and MCP integrations for backend repositories | Starting a session, switching tasks, or when output quality drops |
+| [source-driven-development](skills/source-driven-development/SKILL.md) | Ground every framework/ORM/driver decision in official documentation (.NET, Spring, Go, Node.js, RFCs) | Writing authoritative, version-accurate framework code |
+| [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Adversarial fresh-context review of non-trivial decisions in-flight (CLAIM → EXTRACT → DOUBT → RECONCILE → STOP) | High-stakes, security-critical, or irreversible backend changes |
+| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Contract-first REST/gRPC/GraphQL design, Hyrum's Law, error envelopes, boundary validation, atomic idempotency keys | Designing APIs, service boundaries, or public contracts |
+
+### Verify — Prove it works
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md) | Five-step backend triage: reproduce, localize, reduce, fix, guard across API, DB, queue, and runtime layers | Tests fail, builds break, or production behavior diverges |
+
+### Review — Quality gates before merge
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | Five-axis review, change sizing (~100 lines), severity labels, splitting strategies | Before merging any change |
+| [code-simplification](skills/code-simplification/SKILL.md) | Chesterton's Fence, Rule of 500, clarity refactors across C#, Java, Go, TypeScript, and JavaScript | Code works but is harder to read or maintain than it should be |
+| [security-and-hardening](skills/security-and-hardening/SKILL.md) | Threat modeling, OWASP Top 10 & API Security, parameterized SQL, BOLA/IDOR, SSRF dial-time pinning, shared-store rate limiting, supply-chain audits | Handling untrusted input, authN/authZ, data storage, or external APIs |
+| [performance-optimization](skills/performance-optimization/SKILL.md) | Measure-first backend optimization — p95/p99 latency, `EXPLAIN ANALYZE`, N+1 elimination, connection pooling, caching (`singleflight`), profiling (`pprof`/JFR/`dotnet-trace`) | Latency/throughput SLOs exist or profiling shows bottlenecks |
+
+### Ship — Deploy with confidence
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md) | Trunk-based development, atomic commits, semantic versioning, changelogs, secret-safe pre-commit hygiene | Making any code change or cutting a release |
+| [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Multi-stack backend CI gates, DB/migration CI jobs, container Trivy scans, canary rollouts, rollbacks | Setting up or modifying build and deploy pipelines |
+| [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | API sunsetting, Strangler/Adapter patterns, and zero-downtime expand/contract database schema migrations | Retiring legacy APIs or migrating production schemas |
+| [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md) | Architecture Decision Records, OpenAPI specs, inline docs, and git-based drift detection | Recording architectural choices or updating service docs |
+| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | Structured JSON logging, correlation & entry-point propagation, RED/USE histograms, OpenTelemetry tracing, symptom-based alerts and runbooks | Instrumenting services for production operability |
+| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Backend pre-launch checklist, error budgets, staged canary rollouts, probes, and rollback plans | Preparing to deploy a service or migration to production |
+
+---
+
+## Agent Personas
+
+Specialist backend personas for targeted reviews:
+
+| Agent | Role | Perspective |
+|-------|------|-------------|
+| [code-reviewer](agents/code-reviewer.md) | Senior Staff Engineer | Five-axis code review across correctness, readability, architecture, security, and backend performance |
+| [test-engineer](agents/test-engineer.md) | QA Specialist | Test pyramid strategy, Testcontainers/integration coverage, and the Prove-It pattern |
+| [security-auditor](agents/security-auditor.md) | Security Engineer | Threat modeling, OWASP Top 10 & API Security audit, authN/authZ, SSRF, secrets, LLM backend security |
+| [backend-performance-auditor](agents/backend-performance-auditor.md) | Backend Performance Engineer | Quick/Deep backend performance audits with a Metric-Honesty Rule; run via `/perf` |
+
+See [docs/agents.md](docs/agents.md) for orchestration rules and how personas compose with skills and slash commands.
+
+---
+
+## Reference Checklists
+
+Quick-reference checklists synced automatically into skills via `node scripts/sync-shared-references.js`:
+
+| Reference | Covers |
+|-----------|--------|
+| [definition-of-done.md](references/definition-of-done.md) | Project-wide standing bar every change clears |
+| [testing-patterns.md](references/testing-patterns.md) | Backend testing patterns in C# (xUnit), Java (JUnit 5 + Testcontainers), Go (`testing`/`httptest`), TypeScript, and JavaScript |
+| [security-checklist.md](references/security-checklist.md) | Threat modeling, staged-secret scan, authN/authZ, path containment (Go), CORS (C#), RFC 7807 errors (Java), multi-ecosystem dependency security |
+| [performance-checklist.md](references/performance-checklist.md) | Latency SLOs, `EXPLAIN ANALYZE`, index strategy, pooling, caching (`singleflight` + coalescing), profiling commands (`k6`, `pprof`, JFR, `dotnet-trace`, V8) |
+| [observability-checklist.md](references/observability-checklist.md) | On-call questions, structured logging, RED/USE metrics, OpenTelemetry tracing, symptom-based alerting |
+| [orchestration-patterns.md](references/orchestration-patterns.md) | Endorsed multi-persona orchestration patterns and the "personas don't invoke personas" rule |
+
+---
+
+## Validation & Evals
+
+Run the full validation suite locally (requires Node.js 20+):
+
+```bash
+node scripts/sync-shared-references.js --check
+node scripts/validate-skills.js
+node scripts/validate-versions.js
+node scripts/validate-reference-links.js
+node scripts/validate-commands.js
+node scripts/validate-artifact-paths.js
+node scripts/run-evals.js --min-rank1 95
+node --test scripts/lib/skill-lint-test.js scripts/*-test.js
+bash hooks/session-start-test.sh
+bash hooks/sdd-cache-test.sh
+bash hooks/simplify-ignore-test.sh
+```
+
+---
+
+## Attribution & License
+
+MIT License. Based on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani and contributors, adapted for backend engineering by [Naim Sulejmani](https://github.com/naimsulejmani).

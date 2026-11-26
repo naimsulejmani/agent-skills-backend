@@ -1,0 +1,22 @@
+{
+  "name": "agent-skills-backend",
+  "interface": {
+    "displayName": "Agent Skills Backend"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills-backend",
+      "version": "1.0.0",
+      "description": "Production-grade backend engineering skills covering every phase of backend development: spec, plan, build, verify, review, and ship.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

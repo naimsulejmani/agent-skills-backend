@@ -1,0 +1,16 @@
+{
+  "name": "agent-skills-backend",
+  "version": "1.0.0",
+  "description": "Production-grade backend engineering skills for AI coding agents — covering APIs, databases, security, observability, performance, and shipping across C#, Java, Go, TypeScript, and JavaScript.",
+  "author": {
+    "name": "Naim Sulejmani"
+  },
+  "homepage": "https://github.com/naimsulejmani/agent-skills-backend",
+  "repository": "https://github.com/naimsulejmani/agent-skills-backend",
+  "license": "MIT",
+  "commands": ["./.claude/commands", "./commands"],
+  "skills": "./skills",
+  "experimental": {
+    "evals": "evals/plugin"
+  }
+}
