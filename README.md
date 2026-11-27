@@ -95,7 +95,7 @@ See [docs/gemini-cli-setup.md](docs/gemini-cli-setup.md).
 </details>
 
 <details>
-<summary><b>Codex</b></summary>
+<summary><b>Codex CLI</b></summary>
 
 ```bash
 codex plugin marketplace add naimsulejmani/agent-skills-backend
@@ -103,6 +103,24 @@ codex plugin add agent-skills-backend@agent-skills-backend
 ```
 
 See [docs/codex-setup.md](docs/codex-setup.md).
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
+
+```bash
+copilot plugin install naimsulejmani/agent-skills-backend
+```
+
+Or via marketplace:
+
+```bash
+copilot plugin marketplace add naimsulejmani/agent-skills-backend
+copilot plugin install agent-skills-backend@naimsulejmani-agent-skills-backend
+```
+
+See [docs/copilot-cli-setup.md](docs/copilot-cli-setup.md).
 
 </details>
 

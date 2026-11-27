@@ -1,4 +1,4 @@
-# Using agent-skills with Codex
+# Using agent-skills-backend with Codex
 
 This repository is also a [Codex plugin](https://developers.openai.com/codex/plugins/build). The same root-level `skills/` directory used by Claude Code is consumed by Codex, so no files are copied or duplicated.
 
@@ -6,23 +6,23 @@ This repository is also a [Codex plugin](https://developers.openai.com/codex/plu
 
 ```bash
 codex plugin marketplace add naimsulejmani/agent-skills-backend
-codex plugin add agent-skills@agent-skills
+codex plugin add agent-skills-backend@agent-skills-backend
 ```
 
 > Requires Codex CLI v0.122 or later. On older releases the command was `codex marketplace add`. See the [Codex CLI docs](https://developers.openai.com/codex/cli).
 
-The first command registers this repository as the `agent-skills` marketplace. The second command installs and enables the `agent-skills` plugin from that marketplace. Start a new Codex session after installation so the skills are discovered.
+The first command registers this repository as the `agent-skills-backend` marketplace. The second command installs and enables the `agent-skills-backend` plugin from that marketplace. Start a new Codex session after installation so the skills are discovered.
 
 Local clones work too:
 
 ```bash
 codex plugin marketplace add /path/to/your/clone
-codex plugin add agent-skills@agent-skills
+codex plugin add agent-skills-backend@agent-skills-backend
 ```
 
 ## Usage
 
-After install, invoke a skill in Codex chat with `@` (e.g. `@spec-driven-development`) or just describe the task and let Codex pick the right skill. All 26 skills under `skills/` are available.
+After install, invoke a skill in Codex chat with `@` (e.g. `@spec-driven-development`, `@system-design-and-scaling`) or just describe the task and let Codex pick the right skill. All 29 skills under `skills/` are available.
 
 [Codex uses progressive disclosure](https://developers.openai.com/codex/skills): it starts with each skill's `name` and `description`, chooses skills on demand, then loads the full `SKILL.md` only when selected. Do not also paste `using-agent-skills/SKILL.md` into `AGENTS.md`, a system prompt, or other always-on context: that stacks the pack's meta-router on Codex's native router and adds unnecessary routing work. The meta-skill can remain installed with the pack; the warning is specifically against preloading its full instructions.
 

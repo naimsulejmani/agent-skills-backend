@@ -1,10 +1,10 @@
-# Using agent-skills with GitHub Copilot CLI
+# Using agent-skills-backend with GitHub Copilot CLI
 
 The standalone `copilot` command-line tool installs this repository as a plugin and discovers every skill in `skills/`. For Copilot inside VS Code, see [copilot-setup.md](copilot-setup.md) instead — the setup and the invocation model are different.
 
 ## Install
 
-**From this repository's marketplace** — register it, then install from it. `addy-agent-skills` is the marketplace name this repository declares, not a GitHub-wide registry, and the name only resolves after the `marketplace add`:
+**From this repository's marketplace** — register it, then install from it. `naimsulejmani-agent-skills-backend` is the marketplace name this repository declares, not a GitHub-wide registry, and the name only resolves after the `marketplace add`:
 
 ```bash
 copilot plugin marketplace add naimsulejmani/agent-skills-backend
@@ -21,7 +21,7 @@ copilot plugin install naimsulejmani/agent-skills-backend
 
 ```bash
 git clone https://github.com/naimsulejmani/agent-skills-backend.git
-copilot --plugin-dir /path/to/agent-skills
+copilot --plugin-dir /path/to/agent-skills-backend
 ```
 
 `--plugin-dir` loads the plugin for that session only and installs nothing persistently — use it while editing skills.
