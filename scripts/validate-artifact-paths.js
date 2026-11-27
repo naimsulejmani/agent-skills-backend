@@ -51,6 +51,10 @@ const GUARDED_FILES = [
   '.claude/commands/spec.md',
   '.claude/commands/plan.md',
   '.claude/commands/build.md',
+  // GitHub Copilot CLI commands
+  'com.github.copilot/commands/spec.md',
+  'com.github.copilot/commands/plan.md',
+  'com.github.copilot/commands/build.md',
   // Gemini CLI commands
   '.gemini/commands/spec.toml',
   '.gemini/commands/planning.toml',

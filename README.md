@@ -109,6 +109,8 @@ See [docs/codex-setup.md](docs/codex-setup.md).
 <details>
 <summary><b>GitHub Copilot CLI</b></summary>
 
+Includes all **29 skills**, **10 slash commands** (`com.github.copilot/commands/`), and **5 custom agent personas** (`com.github.copilot/agents/`):
+
 ```bash
 copilot plugin install naimsulejmani/agent-skills-backend
 ```
@@ -120,7 +122,7 @@ copilot plugin marketplace add naimsulejmani/agent-skills-backend
 copilot plugin install agent-skills-backend@naimsulejmani-agent-skills-backend
 ```
 
-See [docs/copilot-cli-setup.md](docs/copilot-cli-setup.md).
+Verify with `copilot plugin list`, `copilot skill list`, and `copilot --agent agent-skills-backend:system-architect`. See [docs/copilot-cli-setup.md](docs/copilot-cli-setup.md).
 
 </details>
 
